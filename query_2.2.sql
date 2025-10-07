@@ -1,0 +1,11 @@
+SELECT
+	root."Name" AS Наименование,
+	(SELECT 
+		COUNT(*) 
+	FROM 
+		Каталог_Номенклатуры AS node
+	WHERE
+		node."Parent_ID" = root."ID" AND
+		node."ID" <> node."Parent_ID") AS Уровень_Вложенности
+FROM
+	Каталог_Номенклатуры AS root
